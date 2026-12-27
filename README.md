@@ -1,18 +1,27 @@
 # blackbody-wien
 
-Estimate blackbody peak wavelength from Wien displacement law.
+Estimate the wavelength of peak blackbody emission with Wien’s displacement law.
 
-Category: Physics. 
+## Python API
 
-## Run
+```python
+from blackbody_wien import solve
+peak_wavelength_m = solve(temperature_kelvin)
+```
 
-`python -m unittest discover -s tests -v`
+Temperature is in kelvin; the returned peak wavelength is in metres. The optional `b` argument overrides the displacement constant in m·K.
 
-From the repository root in PowerShell, run:
+```python
+from blackbody_wien import solve
+peak_nm = solve(5800) * 1e9
+print(round(peak_nm))  # approximately 500 nm
+```
+
+This is the ideal blackbody peak estimate and does not model a real material’s emissivity. Temperature and the constant must be positive.
+
+## Tests
 
 ```powershell
 $env:PYTHONPATH = "src"
 py -m unittest discover -s tests -v
 ```
-
-Import the project-specific `solve` function from the package named in its source folder. The test file contains the verified reference input and expected result.
