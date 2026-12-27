@@ -2,7 +2,7 @@
 
 Estimate blackbody peak wavelength from Wien displacement law.
 
-Category: Physics. Experimental educational software; AI assistance was used.
+Category: Physics. 
 
 ## Run
 
